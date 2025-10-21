@@ -1,0 +1,4 @@
+[1;34m============================================[0m
+[1;34m[AIYUS INFO] Starting Automated Deployment[0m
+[1;34m============================================[0m
+Enter Git Repository URL (default: https://github.com/AiyusTech/devops-deploy-project.git): Enter branch name (default: main): 

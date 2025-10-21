@@ -5,16 +5,29 @@
 # ===============================
 
 set -e
-LOG_FILE="aiyus_deploy_$(date +%Y%m%d_%H%M%S).log"
+#!/bin/bash
+# ===============================
+# Aiyus' Automated DevOps Deployment Script
+# Stage 1 DevOps Project (with SSH Key + rsync + logs folder)
+# ===============================
+
+set -e
+
+# === Create logs folder if not exists ===
+LOG_DIR="logs"
+mkdir -p "$LOG_DIR"
+
+LOG_FILE="$LOG_DIR/aiyus_deploy_$(date +%Y%m%d_%H%M%S).log"
 exec > >(tee -a "$LOG_FILE") 2>&1
 trap 'echo "[ERROR] Something failed. Check $LOG_FILE for details." >&2' ERR
 
 echo -e "\033[1;34m============================================\033[0m"
 echo -e "\033[1;34m[AIYUS INFO] Starting Automated Deployment\033[0m"
+echo -e "\033[1;34mLogs will be saved in: $LOG_FILE\033[0m"
 echo -e "\033[1;34m============================================\033[0m"
 
 # === 1. User Inputs ===
-read -p "Enter Git Repository URL (default: https://github.com/AiyusTech/devops-deploy-project.git): " GIT_URL
+read -p "Enter Git Repository URL (default: https://github.com/aiyus2020/hng13-stage1-devops.git): " GIT_URL
 GIT_URL=${GIT_URL:-https://github.com/aiyus2020/hng13-stage1-devops.git}
 
 read -p "Enter branch name (default: main): " BRANCH
